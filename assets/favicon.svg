@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TDRcheck">
+<rect width="64" height="64" rx="13" fill="#1f3f4d"/>
+<ellipse cx="32" cy="18" rx="16" ry="6" fill="#dfebef"/>
+<path d="M16 18v20c0 3.3 7.2 6 16 6s16-2.7 16-6V18" fill="none" stroke="#dfebef" stroke-width="3"/>
+<path d="M16 28c0 3.3 7.2 6 16 6s16-2.7 16-6" fill="none" stroke="#dfebef" stroke-width="3"/>
+<circle cx="46" cy="45" r="9" fill="#8a3b2a"/>
+<path d="M42 45.2l2.8 2.8 5.4-5.6" stroke="#dfebef" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

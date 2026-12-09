@@ -1,0 +1,22 @@
+{
+  "name": "TDRcheck",
+  "short_name": "TDRcheck",
+  "description": "디지털 저장소의 수집·보존·접근·무결성·보존계획·거버넌스·감사를 여덟 신호로 자가진단해, 문서로 남지 않은 빈칸을 저장소 이름으로 짚습니다.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef1f4",
+  "theme_color": "#1f3f4d",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

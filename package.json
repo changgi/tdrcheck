@@ -1,0 +1,16 @@
+{
+  "name": "tdrcheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TDRcheck — 디지털 저장소의 수집·보존·접근·무결성·보존계획·거버넌스·감사를 여덟 신호로 자가진단하는 정적 도구 (KO/EN, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

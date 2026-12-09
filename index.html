@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TDRcheck — 그 저장소, 30년 뒤에도 열리는가</title>
+<meta name="description" content="디지털 저장소의 수집·보존·접근·무결성·보존계획·거버넌스·감사를 여덟 신호로 자가진단합니다. 제출합의서·AIP·해시·위험 등록·자체감사가 비어 있는 저장소를 저장소 이름으로 짚어 줍니다. 대장은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/tdrcheck/">
+<meta name="theme-color" content="#eef1f4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TDRcheck">
+<meta property="og:title" content="그 저장소, 30년 뒤에도 열리는가">
+<meta property="og:description" content="OAIS 여덟 신호로 디지털 저장소를 자가진단합니다. 합의서·AIP·해시·위험 등록이 빈 저장소를 이름으로 짚습니다. 대장은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/tdrcheck/">
+<meta property="og:image" content="https://changgi.github.io/tdrcheck/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TDRcheck 화면 — 디지털 저장소 자가진단 대장의 여덟 신호 판정">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TDRcheck — 그 저장소, 30년 뒤에도 열리는가">
+<meta name="twitter:description" content="합의서·AIP·해시·위험 등록·자체감사가 빈 저장소를 이름으로 짚습니다.">
+<meta name="twitter:image" content="https://changgi.github.io/tdrcheck/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #7a4a1f; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+  #roster .legend li[data-k="watch"] i { background: #7a5a12; }
+  #roster .legend li[data-k="tight"] i { background: #8a3b2a; }
+  .specimen .mini th, .specimen .mini td { white-space: nowrap; overflow-wrap: normal; }
+  .specimen .mini th:nth-child(1), .specimen .mini td:nth-child(1) { width: 44%; }
+  .specimen .mini th:nth-child(2), .specimen .mini td:nth-child(2) { width: 24%; }
+  .specimen .mini th:nth-child(3), .specimen .mini td:nth-child(3) { width: 32%; }
+  .repo { list-style: none; margin: 2px 0 10px; padding: 0; display: grid; gap: 6px; }
+  .repo li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 8px; background: var(--paper); border: 1px solid var(--rule-2); border-radius: 8px; }
+  .repo__mark { width: 26px; height: 26px; border-radius: 50%; background: var(--navy-soft); color: var(--navy); display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+  .repo__body { min-width: 0; }
+  .repo__name { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .repo__line { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .repo__tag { font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 999px; background: var(--signal-soft); color: var(--signal); white-space: nowrap; }
+  .repo li[data-ok="1"] .repo__tag { background: var(--ok-soft); color: var(--ok); }
+  .sec__lede b, .hint b { white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media (max-width: 640px) {
+    .topbar__inner { gap: 6px 10px; flex-wrap: wrap; padding: 6px 0; }
+    .topnav { flex: 1 1 100%; order: 3; min-width: 0; flex-wrap: wrap; justify-content: flex-start; gap: 0 2px; }
+    .topnav a { padding: 0 7px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+    .specimen .mini { font-size: 12.5px; }
+    .specimen .mini th, .specimen .mini td { white-space: normal; padding: 6px 4px; }
+    .repo li { grid-template-columns: 24px minmax(0, 1fr); }
+    .repo__tag { grid-column: 2; justify-self: start; }
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"TDRcheck","alternateName":"그 저장소, 30년 뒤에도 열리는가","url":"https://changgi.github.io/tdrcheck/","description":"디지털 저장소의 수집·보존·접근·무결성·보존계획·거버넌스·감사를 여덟 신호로 자가진단하는 정적 도구. 대장은 전송되지 않습니다.","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":["ko","en"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"송창기","url":"https://changgi.archives.ai.kr/"}}
+</script>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">저장소 자가진단 대장 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="TDRcheck 홈">
+      <span class="brand__mark" aria-hidden="true">TD</span>
+      <span class="brand__name"><b>TDRcheck</b><span>디지털 저장소 자가진단</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">대장</a>
+      <a href="#scorecard">판정</a>
+      <a href="#roster">저장소별</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">기준</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">One repository register, eight OAIS checks</p>
+      <h1 id="hero-title">그 저장소,<br>30년 뒤에도 열리는가</h1>
+      <p class="lede">디지털 저장소의 자가진단 대장을 여덟 신호로 판정합니다. 무엇을 어떤 형식으로 받는지 정한 제출합의서, AIP와 형식 정책, 접근권한과 배포 패키지, 지정 공동체, 해시와 검증 주기, 위험 등록과 기술 감시, 위임·자금·인력, 자체감사 기록. 하나라도 문서로 남지 않으면 그 저장소는 담당자가 바뀌는 날 함께 흔들립니다. OAIS 참조모형의 수집·보존·접근 기능과 신뢰할 수 있는 디지털 저장소 지표를 여덟 신호로 줄여, 저장소 이름으로 빈칸을 짚습니다. 대장은 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-bad" type="button">바로 판정하기</button>
+        <a class="btn ghost" href="#input">내 대장 넣기</a>
+        <a class="btn ghost" href="#method">판정 기준</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>판정 신호</span></li>
+        <li><b>23</b><span>점검 항목</span></li>
+        <li><b>8</b><span>표본 저장소</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 디지털 저장소 자가진단 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛 권역 8개 저장소</b>
+        <span>8행 · 13열</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">D</span>
+          <span class="specimen__num">52.6</span>
+          <span class="specimen__unit">/ 100<br>지적 23건</span>
+        </div>
+        <ul class="repo" aria-label="저장소 세 곳의 판정">
+          <li>
+            <span class="repo__mark" aria-hidden="true">한</span>
+            <span class="repo__body"><b class="repo__name">한빛디지털기록원</b><span class="repo__line">국가 · 여덟 신호 문서화 완료</span></span>
+            <span class="repo__tag">정상</span>
+          </li>
+          <li>
+            <span class="repo__mark" aria-hidden="true">시</span>
+            <span class="repo__body"><b class="repo__name">시립기록관 디지털보존소</b><span class="repo__line">공공 · 합의서·권한·공동체 없음</span></span>
+            <span class="repo__tag">보완 필요</span>
+          </li>
+          <li>
+            <span class="repo__mark" aria-hidden="true">민</span>
+            <span class="repo__body"><b class="repo__name">민간클라우드 아카이브</b><span class="repo__line">민간 · 무결성·보존계획 없음</span></span>
+            <span class="repo__tag">무결성 없음</span>
+          </li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>저장소</th><th>빠진 항목</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td>영상아카이브 디지털랩</td><td>16</td><td>수집 없음</td></tr>
+            <tr><td>연구데이터 저장소 R2</td><td>2</td><td>보완 필요</td></tr>
+            <tr><td>지방행정기록보존소</td><td>9</td><td>보존 없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>합의서 없음 <b>4</b></span><span>해시 없음 <b>1</b></span><span>감사 없음 <b>4</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 대장</p>
+      <h2 id="input-title">저장소마다 여덟 칸이면 됩니다</h2>
+      <p class="sec__lede">머리글 한 줄과 저장소 한 곳당 한 줄입니다. 여덟 칸에는 그 신호를 뒷받침하는 문서와 절차를 적습니다. 예를 들어 보존 칸에는 <b>AIP, 형식 정책, 마이그레이션</b>처럼, 무결성 칸에는 <b>SHA-256 해시, 연 1회 검증 주기, 출처 이력</b>처럼 적으세요. 한 칸에 여러 항목을 쉼표로 이어 적어도 되고, 없는 칸은 비워 두면 그대로 빈칸으로 셉니다. 대장은 브라우저 안에서만 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>디지털 저장소 자가진단 대장</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>대장 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-bad-2" type="button">표본 — 구멍 난 저장소</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 문서로 남은 저장소</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">판정하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">디지털 저장소 자가진단 대장</label>
+      <textarea id="doc-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <p class="hint" id="input-hint">머리글 예 — 저장소ID, 저장소명, 유형, 수집, 보존, 접근, 공동체, 무결성, 보존계획, 거버넌스, 감사, 담당, 비고. 열 이름이 조금 달라도 알아보고, 없는 열은 건너뜁니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">이 저장소는 설명되는가</h2>
+      <p class="sec__lede">수집은 무엇을 어떤 형식으로 받는지 정한 약정이 있는지, 보존은 AIP와 형식 정책·이관 절차가 있는지, 접근은 검색·권한·배포 패키지가 있는지 봅니다. 공동체는 누구를 위한 저장소인지 정의했는지, 무결성은 해시와 검증 주기·출처 이력이 있는지, 보존계획은 위험과 기술 변화를 적었는지, 거버넌스는 위임·자금·인력이 문서로 있는지, 감사는 자체감사와 절차서·시정 기록이 있는지 봅니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>신뢰 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="roster" class="sec" aria-labelledby="roster-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 저장소별</p>
+      <h2 id="roster-title">어느 저장소부터 손볼까</h2>
+      <p class="sec__lede">막대 하나가 저장소 한 곳이고, 길이는 그 행이 여덟 신호를 얼마나 채웠는지입니다. 점수가 낮은 저장소부터 빈칸을 채우면 됩니다. 이미 사라진 형식은 되돌릴 수 없지만, 아직 열리는 파일과 다음 이관은 정할 수 있습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>행별 완성도</h3><span class="panel__note" id="map-note">—</span></div>
+      <div class="sbar" id="row-chart" aria-live="polite"></div>
+      <ul class="legend">
+        <li data-k="ok"><i></i>90점 이상</li>
+        <li data-k="watch"><i></i>75–90점</li>
+        <li data-k="tight"><i></i>75점 미만</li>
+      </ul>
+      <ul class="vc-kpis">
+        <li><b id="k-rows">0</b><span>저장소 수</span></li>
+        <li><b id="k-full">—</b><span>여덟 신호 충족</span></li>
+        <li><b id="k-worst">—</b><span>가장 약한 행</span></li>
+        <li><b id="k-hash">0</b><span>해시 없음</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>저장소·유형·가장 약한 신호</h3>
+        <div class="toolbar__right">
+          <div class="segmented" role="group" aria-label="문제 유형 필터">
+            <button class="seg2" data-code="all" aria-pressed="true" type="button">전체</button>
+            <button class="seg2" data-code="ingest" aria-pressed="false" type="button">수집</button>
+            <button class="seg2" data-code="preserve" aria-pressed="false" type="button">보존·접근</button>
+            <button class="seg2" data-code="trust" aria-pressed="false" type="button">공동체·무결성</button>
+            <button class="seg2" data-code="plan" aria-pressed="false" type="button">계획·조직</button>
+            <button class="seg2" data-code="audit" aria-pressed="false" type="button">감사·문서</button>
+          </div>
+          <span class="panel__note" id="ident-note">—</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="ident-table">
+          <thead><tr><th>저장소</th><th>유형</th><th>가장 약한 신호</th><th>빠진 항목</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="ident-hint">—</p>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec sec--alt" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 할 일</p>
+      <h2 id="fixes-title">이번에 바꿀 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 합의서와 AIP, 해시처럼 한 장으로 만들 수 있는 문서부터 채우고, 위험 등록과 감사는 해마다 한 번씩 도는 일정으로 붙이세요. 고친 뒤 같은 대장을 다시 넣어 점수가 어떻게 움직이는지 남기면 다음 자체감사의 근거가 됩니다.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">몇 곳 가운데 몇 곳인지, 어떤 기준으로 보았는지를 함께 적습니다. 이 보고서는 인증 심사가 아니라 자가진단이며, 담당자의 업무를 평가하지 않고 다음에 만들 문서를 정리할 뿐입니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-txt" type="button">TXT 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="export-json" type="button">JSON 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 기준</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>왜 수집·보존·접근인가</h3>
+        <p>OAIS 참조모형(ISO 14721)은 디지털 저장소를 제출 패키지(SIP)를 받아 보존 패키지(AIP)로 만들고, 이용자에게 배포 패키지(DIP)로 내보내는 기능의 묶음으로 설명합니다. 이 세 기능이 문서와 절차로 남아 있지 않으면, 저장소는 사람의 기억에 기대는 조직이 됩니다. 그래서 이 도구는 받는 일(합의서·SIP·입수 검사), 지키는 일(AIP·형식 정책·이관), 내보내는 일(검색·권한·DIP)을 각각 세 칸으로 나눠 셉니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>공동체·무결성·계획</h3>
+        <p>지정 공동체는 “이 저장소를 쓰는 사람이 누구이며 무엇을 열 수 있어야 하는가”를 정한 문서입니다. 그 정의가 없으면 형식 정책도 접근권한도 판단할 기준이 없습니다. 무결성은 해시와 검증 주기, 출처 이력이 함께 있어야 인정합니다 — 해시만 있고 주기가 없으면 바뀐 것을 모르고, 주기만 있으면 무엇과 견줄지 없습니다. 보존계획은 위험 등록과 기술 감시, 이관 계획으로 보고, 셋 중 하나라도 비면 보완으로 남깁니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>거버넌스·감사, 그리고 이 도구의 한계</h3>
+        <p>ISO 16363은 신뢰할 수 있는 디지털 저장소를 조직의 위임·자금·인력, 수집 약정, 무결성, 접근, 위험 관리, 감사와 시정으로 봅니다. 이 도구는 그 지표를 여덟 신호로 줄여 대장에 적힌 항목만 셉니다. 항목이 적혀 있다는 사실과 실제로 지켜진다는 사실은 다르므로, 인증 심사나 감사 대체물이 아닙니다. 낮은 점수는 “이 저장소를 남에게 설명할 수 있는가”를 다시 보라는 뜻입니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f3550" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>이 도구는 파일을 열어 보지 않습니다. 대장에 적힌 글자만 세므로, 실제 파일의 형식·해시·접근 로그는 별도로 확인해야 합니다. 기관의 기록관리 지침과 인증 기준이 다르면 그 기준이 우선입니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>TDRcheck</strong>
+        <p>디지털 저장소의 수집·보존·접근·공동체·무결성·계획·거버넌스·감사를 여덟 신호로 자가진단하고, 문서로 남지 않은 빈칸을 저장소 이름으로 짚는 정적 페이지입니다. 대장을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/tdrcheck">GitHub 저장소</a>
+        <a href="https://github.com/changgi/tdrcheck/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/tdrcheck/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#e3e9ef;color:#2f3550">이 도구는 브라우저에서 디지털 저장소 자가진단 대장을 판정합니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261210a"></script>
+</body>
+</html>
